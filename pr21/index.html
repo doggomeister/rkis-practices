@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Новостная сводка</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="site-header">
+		<div class="header-inner">
+			<h1>Новостная сводка</h1>
+			<p class="subtitle">Главные события дня</p>
+		</div>
+	</header>
+
+	<main class="wrapper">
+		<div id="content" class="row"></div>
+	</main>
+
+	<footer class="site-footer">
+		<p>© 2026. Новостная сводка</p>
+	</footer>
+
+	<script src="news.js"></script>
+	<script>
+		// Собственный класс ошибки для неверного количества новостей
+		class NewsCountError extends Error {
+			constructor(message, description, userMessage) {
+				super(message);
+				this.name = "NewsCountError";
+				this.description = description;
+				this.userMessage = userMessage;
+			}
+		}
+
+		function askCount() {
+			const raw = prompt("Сколько новостей показать? Введите целое число от 1 до 12:", "6");
+
+			if (raw === null) {
+				throw new NewsCountError(
+					"Ввод количества новостей отменён",
+					"Пользователь закрыл диалоговое окно prompt.",
+					"Вы отменили ввод. Обновите страницу, чтобы попробовать снова."
+				);
+			}
+
+			const text = raw.trim();
+			const count = Number(text);
+
+			if (text === "" || !Number.isInteger(count) || count < 1 || count > 12) {
+				throw new NewsCountError(
+					`Недопустимое количество новостей: "${raw}"`,
+					"Ожидалось целое число в диапазоне от 1 до 12.",
+					"Неверное значение! Введите целое число от 1 до 12."
+				);
+			}
+
+			return count;
+		}
+
+		function renderNews(count) {
+			const content = document.getElementById("content");
+			let html = "";
+
+			// Выводим указанное количество новостей
+			for (let i = 0; i < count; i++) {
+				const item = newsArr[i];
+				html += `
+					<div class="news-card">
+						<img src="${item.image}" alt="${item.name}">
+						<span>${item.date}</span>
+						<h3>${item.name}</h3>
+						<p>${item.text}</p>
+					</div>
+				`;
+			}
+
+			content.innerHTML = html;
+		}
+
+		const contentBox = document.getElementById("content");
+
+		try {
+			const count = askCount();
+			renderNews(count);
+		} catch (error) {
+			if (error instanceof NewsCountError) {
+				// В консоль — подробности для разработчика, в браузер — понятное пользователю сообщение
+				console.error(`${error.name}: ${error.message}. ${error.description}`);
+				contentBox.innerHTML = `
+					<div class="error-box">
+						<h2>Ошибка ввода</h2>
+						<p>${error.userMessage}</p>
+					</div>
+				`;
+			} else {
+				console.error("Непредвиденная ошибка:", error);
+				contentBox.innerHTML = `
+					<div class="error-box">
+						<h2>Что-то пошло не так</h2>
+						<p>Не удалось показать новости. Обновите страницу.</p>
+					</div>
+				`;
+			}
+		}
+	</script>
+</body>
+</html>

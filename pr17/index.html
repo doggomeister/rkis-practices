@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="style/style.css" />
+        <title>Веб-разработчик</title>
+        <script>
+            // Основные данные храним в объекте и задаём статически
+            let portfolio = {
+                surname: "Соколов",
+                name: "Дмитрий",
+                patronymic: "Игоревич",
+                ocupation: "Веб-разработчик",
+                degree: "Высшее",
+                education: "Московский политехнический университет",
+                qualification: "Frontend-разработчик",
+                specialty: "Разработка веб-приложений",
+                discipline: ["JavaScript", "React"]
+            };
+
+            // Дополнительную информацию спрашиваем у пользователя при загрузке страницы
+            portfolio.category = prompt("Введите категорию:", "Первая");
+            portfolio.experience = prompt("Введите стаж:", "3 года");
+            portfolio.email = prompt("Введите E-mail:", "d.sokolov@example.ru");
+            portfolio.site = prompt("Введите адрес портфолио:", "dmitry-sokolov.ru");
+
+            // Собираем разметку шаблонной строкой и подставляем данные через ${}
+            function renderPortfolio() {
+                const info = document.querySelector(".info");
+
+                const infoContent = `
+                    <h1>${portfolio.surname} ${portfolio.name} ${portfolio.patronymic}</h1>
+                    <h2>${portfolio.ocupation}</h2>
+                    <hr class="info__hr" />
+                    <h3>Основная информация:</h3>
+                    <ul class="info__list">
+                        <li>
+                            <span class="info__item">Уровень образования: </span>${portfolio.degree}
+                        </li>
+                        <li>
+                            <span class="info__item">Образование: </span>${portfolio.education}
+                        </li>
+                        <li>
+                            <span class="info__item">Квалификация: </span>${portfolio.qualification}
+                        </li>
+                        <li>
+                            <span class="info__item">Специализация: </span>${portfolio.specialty}
+                        </li>
+                        <li>
+                            <span class="info__item">Ключевые навыки:
+                                <ul>
+                                    <li>${portfolio.discipline[0]}</li>
+                                    <li>${portfolio.discipline[1]}</li>
+                                </ul>
+                            </span>
+                        </li>
+                    </ul>
+                    <h3>Дополнительная информация:</h3>
+                    <ul class="info__list">
+                        <li>
+                            <span class="info__item">Категория: </span>${portfolio.category}
+                        </li>
+                        <li>
+                            <span class="info__item">Стаж: </span>${portfolio.experience}
+                        </li>
+                        <li>
+                            <span class="info__item">E-mail: </span>${portfolio.email}
+                        </li>
+                        <li>
+                            <span class="info__item">Портфолио: </span>${portfolio.site}
+                        </li>
+                    </ul>
+                `;
+
+                info.innerHTML = infoContent;
+            }
+
+            document.addEventListener("DOMContentLoaded", renderPortfolio);
+        </script>
+    </head>
+    <body>
+    <header class="header">
+        <nav class="header__nav">
+            <ul class="header__list">
+                <li class="header__item">
+                    <a href="#" class="header__link">Обо мне</a>
+                </li>
+                <li class="header__item">
+                    <a href="#" class="header__link">Проекты</a>
+                </li>
+                <li class="header__item">
+                    <a href="#" class="header__link">Навыки</a>
+                </li>
+                <li class="header__item">
+                    <a href="#" class="header__link">Контакты</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+    <main class="container">
+
+    <section class="foto">
+        <img src="img/no-image.jpg" class="foto_pic" alt="упс..." />
+    </section>
+
+    <section class="info">
+        <!-- Содержимое раздела формируется в скрипте тега head из шаблонной строки -->
+    </section>
+    </main>
+
+    <footer class="footer">
+        <nav class="footer__nav">
+            <ul class="footer__list">
+                <li class="footer__item">
+                    <a href="#" class="footer__link">Обо мне</a>
+                </li>
+                <li class="footer__item">
+                    <a href="#" class="footer__link">Проекты</a>
+                </li>
+                <li class="footer__item">
+                    <a href="#" class="footer__link">Навыки</a>
+                </li>
+                <li class="footer__item">
+                    <a href="#" class="footer__link">Контакты</a>
+                </li>
+            </ul>
+        </nav>
+        <div class="footer__info">
+            Портфолио веб-разработчика. Все права защищены. 2026
+        </div>
+    </footer>
+
+    </body>
+</html>

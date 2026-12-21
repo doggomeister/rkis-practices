@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Профиль преподавателя</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<main class="page">
+		<div id="profile"></div>
+	</main>
+
+	<script src="personnel.js"></script>
+	<script>
+		const box = document.getElementById("profile");
+		const raw = localStorage.getItem("teacher");
+		let teacher = null;
+
+		try {
+			teacher = raw ? JSON.parse(raw) : null;
+		} catch (error) {
+			console.error("Не удалось прочитать данные преподавателя из localStorage:", error);
+		}
+
+		// При открытии по file:// localStorage у каждого файла свой, поэтому берём данные из hash
+		if ((!teacher || !teacher.user_info) && location.hash.length > 1) {
+			const params = new URLSearchParams(location.hash.slice(1));
+			const login = params.get("login");
+			const password = params.get("password");
+
+			for (let i = 0; i < personnel.length; i++) {
+				const auth = personnel[i].authorization;
+				if (auth.login === login && auth.password === password) {
+					teacher = personnel[i];
+					break;
+				}
+			}
+		}
+
+		if (teacher && teacher.user_info) {
+			const info = teacher.user_info;
+
+			box.innerHTML = `
+				<article class="profile-card">
+					<div class="photo-wrap">
+						<img src="${info.img}" alt="${info.surname} ${info.name}" class="avatar">
+					</div>
+					<div class="profile-body">
+						<p class="caption">Профиль преподавателя</p>
+						<h1>${info.surname} ${info.name} ${info.patronymic}</h1>
+						<p class="post">${info.post}</p>
+
+						<dl class="details">
+							<div><dt>ID преподавателя</dt><dd>${info.id_personnel}</dd></div>
+							<div><dt>Категория</dt><dd>${info.category}</dd></div>
+							<div><dt>Уровень образования</dt><dd>${info.level_edu.trim()}</dd></div>
+							<div><dt>Общий стаж</dt><dd>${info.experience_total} лет</dd></div>
+							<div><dt>Стаж в колледже</dt><dd>${info.experience_college} лет</dd></div>
+							<div><dt>E-mail</dt><dd>${info.email}</dd></div>
+						</dl>
+
+						<a class="back-link" href="index.html">&larr; Вернуться к поиску</a>
+					</div>
+				</article>
+			`;
+		} else {
+			box.innerHTML = `
+				<div class="error-card">
+					<h1>Профиль не найден</h1>
+					<p>Данные о преподавателе не найдены. Вернитесь к поиску и попробуйте снова.</p>
+					<a class="button" href="index.html">К поиску преподавателя</a>
+				</div>
+			`;
+		}
+	</script>
+</body>
+</html>

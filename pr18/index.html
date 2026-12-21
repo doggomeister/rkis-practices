@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Самые красивые города мира</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="page-header">
+		<h1>Самые красивые города мира</h1>
+		<p>Подборка городов, в которые хочется вернуться</p>
+	</header>
+
+	<main class="content">
+		<div class="row" id="cities"></div>
+	</main>
+
+	<script src="data.js"></script>
+	<script>
+		const row = document.getElementById("cities");
+
+		// 1. Создаём первый блок вручную и наполняем его данными первого города
+		const firstCard = document.createElement("div");
+		firstCard.className = "col";
+
+		const firstImg = document.createElement("img");
+		firstImg.src = obj[0].img;
+		firstImg.alt = obj[0].name;
+
+		const firstTitle = document.createElement("p");
+		firstTitle.className = "city-name";
+		firstTitle.textContent = obj[0].name;
+
+		const firstText = document.createElement("p");
+		firstText.className = "city-text";
+		firstText.textContent = obj[0].text;
+
+		firstCard.append(firstImg, firstTitle, firstText);
+		row.append(firstCard);
+
+		// 2. Остальные блоки получаем клонированием первого и меняем в них контент
+		for (let i = 1; i < obj.length; i++) {
+			const card = firstCard.cloneNode(true);
+
+			card.querySelector("img").src = obj[i].img;
+			card.querySelector("img").alt = obj[i].name;
+			card.querySelector(".city-name").textContent = obj[i].name;
+			card.querySelector(".city-text").textContent = obj[i].text;
+
+			row.append(card);
+		}
+	</script>
+</body>
+</html>

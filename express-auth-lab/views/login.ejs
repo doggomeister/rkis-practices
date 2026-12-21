@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход в систему</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5efe6;
+            display: flex; justify-content: center; align-items: center;
+            min-height: 100vh; margin: 0;
+        }
+        .card {
+            background: #fffaf3; padding: 40px; border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(139, 109, 78, 0.12);
+            width: 360px; border: 1px solid #ecdfcc;
+        }
+        h2 { text-align: center; color: #4a3f35; margin-top: 0; margin-bottom: 20px; font-size: 22px; }
+        .form-group { margin-bottom: 18px; }
+        label { display: block; margin-bottom: 6px; color: #6b5b4a; font-size: 14px; font-weight: 500; }
+        input[type="text"], input[type="password"] {
+            width: 100%; padding: 10px 12px;
+            border: 1px solid #d9c8b0; border-radius: 6px;
+            background: #fdf8f0;
+            font-size: 14px; outline: none; transition: border-color 0.2s;
+        }
+        input[type="text"]:focus, input[type="password"]:focus {
+            border-color: #6b8e4e;
+            background: #fffaf3;
+        }
+
+        /* Войти — зелёный */
+        .btn {
+            width: 100%; padding: 12px;
+            background-color: #6b8e4e; color: white;
+            border: none; border-radius: 8px;
+            font-size: 15px; font-weight: 600;
+            cursor: pointer; transition: background 0.2s;
+        }
+        .btn:hover { background-color: #557537; }
+
+        .error {
+            background-color: #fde8e4; color: #b91c1c; padding: 10px;
+            border-radius: 6px; margin-bottom: 18px; font-size: 13px;
+            text-align: center; border: 1px solid #eab8ad;
+        }
+        .footer-text { text-align: center; margin-top: 20px; font-size: 14px; color: #8a7a6d; }
+        /* Ссылка на регистрацию — синяя, чтобы совпадала с кнопкой */
+        .footer-text a { color: #5a7d9a; text-decoration: none; font-weight: 600; }
+        .footer-text a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Авторизация</h2>
+        <% if (error) { %>
+            <div class="error"><%= error %></div>
+        <% } %>
+        <form action="/login" method="POST">
+            <div class="form-group">
+                <label for="username">Имя пользователя</label>
+                <input type="text" id="username" name="username" required placeholder="Введите логин">
+            </div>
+            <div class="form-group">
+                <label for="password">Пароль</label>
+                <input type="password" id="password" name="password" required placeholder="Введите пароль">
+            </div>
+            <button type="submit" class="btn">Войти</button>
+        </form>
+        <p class="footer-text">Ещё нет аккаунта? <a href="/register">Зарегистрироваться</a></p>
+    </div>
+</body>
+</html>

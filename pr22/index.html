@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Вход в профиль пользователя</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<main class="page">
+		<section class="auth-card">
+			<h1>Вход в профиль</h1>
+
+			<div id="entered" class="entered"></div>
+
+			<a class="button" href="profile.html">Открыть профиль</a>
+		</section>
+	</main>
+
+	<script src="personnel.js"></script>
+	<script>
+		// Запрашиваем логин и пароль
+		const login = prompt("Введите логин:", "kevin_v");
+		const password = prompt("Введите пароль:", "123");
+
+		// Сохраняем введённые данные в свойстве window.name
+		const credentials = {
+			login: login ?? "",
+			password: password ?? ""
+		};
+		window.name = JSON.stringify(credentials);
+
+		// Дублируем данные в ссылке (hash): при открытии по file:// браузер очищает window.name
+		// при переходе между файлами, поэтому профиль возьмёт данные из ссылки
+		const query = new URLSearchParams(credentials).toString();
+		document.querySelector(".button").href = "profile.html#" + query;
+
+		document.getElementById("entered").innerHTML = `
+			<p><span>Логин:</span> ${login ?? "не введён"}</p>
+			<p><span>Пароль:</span> ${password ? "*".repeat(password.length) : "не введён"}</p>
+		`;
+	</script>
+</body>
+</html>

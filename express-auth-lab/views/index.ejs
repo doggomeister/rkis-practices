@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная страница</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5efe6;
+            display: flex; justify-content: center; align-items: center;
+            min-height: 100vh; margin: 0;
+        }
+        .card {
+            background: #fffaf3; padding: 40px; border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(139, 109, 78, 0.12);
+            text-align: center; width: 380px;
+            border: 1px solid #ecdfcc;
+        }
+        h1 { color: #4a3f35; margin-bottom: 15px; font-size: 24px; }
+        p { color: #8a7a6d; line-height: 1.6; margin-bottom: 25px; }
+        strong { color: #4a3f35; }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .btn {
+            display: inline-block;
+            width: 100%;
+            padding: 12px 18px;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 8px;
+            border: none;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            margin-bottom: 10px;
+        }
+        .btn:active { transform: scale(0.97); }
+
+        /* Войти — зелёный */
+        .btn-login {
+            background-color: #6b8e4e;
+        }
+        .btn-login:hover {
+            background-color: #557537;
+        }
+
+        /* Регистрация — синий */
+        .btn-register {
+            background-color: #5a7d9a;
+        }
+        .btn-register:hover {
+            background-color: #45637d;
+        }
+
+        /* Личный кабинет — бежевый */
+        .btn-dashboard {
+            background-color: #a68a64;
+        }
+        .btn-dashboard:hover {
+            background-color: #8a7052;
+        }
+
+        /* Админ-панель — тёмно-синий */
+        .btn-admin {
+            background-color: #5a7d9a;
+        }
+        .btn-admin:hover {
+            background-color: #45637d;
+        }
+
+        /* Выйти — терракотовый */
+        .btn-danger {
+            background-color: #c97b63;
+        }
+        .btn-danger:hover {
+            background-color: #a8624c;
+        }
+
+        .role-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-left: 5px;
+        }
+        .role-admin {
+            background: #d6e4f0;
+            color: #2d5273;
+        }
+        .role-user {
+            background: #e8e0d0;
+            color: #6b5b4a;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <% if (user) { %>
+            <h1>Привет, <%= user.username %>!</h1>
+            <p>
+                Ваша роль:
+                <% if (user.role === 'admin') { %>
+                    <span class="role-badge role-admin">admin</span>
+                <% } else { %>
+                    <span class="role-badge role-user">user</span>
+                <% } %>
+            </p>
+
+            <a href="/dashboard" class="btn btn-dashboard">Личный кабинет</a>
+
+            <% if (user.role === 'admin') { %>
+                <a href="/admin" class="btn btn-admin">Админ-панель</a>
+            <% } %>
+
+            <form action="/logout" method="POST">
+                <button type="submit" class="btn btn-danger">Выйти из аккаунта</button>
+            </form>
+        <% } else { %>
+            <h1>Добро пожаловать!</h1>
+            <p>Вы зашли как гость. Войдите или зарегистрируйтесь.</p>
+            <div class="btn-group">
+                <a href="/login" class="btn btn-login">Войти</a>
+                <a href="/register" class="btn btn-register">Регистрация</a>
+            </div>
+        <% } %>
+    </div>
+</body>
+</html>

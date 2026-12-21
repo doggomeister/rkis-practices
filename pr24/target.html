@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Список заказов</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <h1>Список заказов</h1>
+      <a href="index.html">&larr; Вернуться на главную</a>
+    </header>
+
+    <section id="orders-list"></section>
+  </main>
+
+  <script>
+    const list = document.getElementById("orders-list");
+    const saved = localStorage.getItem("orders");
+    const savedOrders = saved ? JSON.parse(saved) : [];
+
+    function escapeHTML(value) {
+      return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function row(label, value) {
+      if (value === undefined || value === null || value === "") return "";
+      return `<p><span>${escapeHTML(label)}</span>${escapeHTML(value)}</p>`;
+    }
+
+    if (savedOrders.length === 0) {
+      list.innerHTML = `
+        <div class="panel empty">
+          <h2>Заказов пока нет</h2>
+          <p>Список заказов пуст. Вернитесь на главную страницу и попробуйте снова.</p>
+        </div>
+      `;
+    } else {
+      let html = `<p class="found">Найдено заказов: ${savedOrders.length}</p>`;
+
+      // Выводим каждый заказ из хранилища в цикле
+      for (let i = 0; i < savedOrders.length; i++) {
+        const item = savedOrders[i];
+        const user = item.user;
+        const order = item.order;
+        const address = order.adress || {};
+
+        let productsHTML = "";
+        for (const product of item.products) {
+          const details = [
+            row("Артикул", product.articul),
+            row("Название", product.name),
+            row("Бренд", product.brand || product.firm),
+            row("Цвет", product.color),
+            row("Сезон", product.season),
+            row("Процессор", product.cpu),
+            row("Видеокарта", product.gpu),
+            row("Ядер процессора", product.cpu_cores),
+            row("Оперативная память", product.ram),
+            row("Диагональ", product.diagonal),
+            row("Модель", product.model),
+            row("Матрица", product.matrix),
+            row("Частота", product.frequency),
+            row("Разрешение", product.perm),
+            row("Цена", product.price.toLocaleString("ru-RU") + " у.е.")
+          ].join("");
+
+          productsHTML += `
+            <div class="product">
+              <h4>${escapeHTML(product.name)}</h4>
+              ${details}
+            </div>
+          `;
+        }
+
+        html += `
+          <article class="order-card">
+            <div class="order-top">
+              <h2>${i + 1}. ${escapeHTML(user.surname)} ${escapeHTML(user.name)}</h2>
+              <span class="badge">Заказ № ${escapeHTML(order.num)}</span>
+            </div>
+            <div class="order-info">
+              ${row("E-mail", user.email)}
+              ${row("Телефон", user.phone)}
+              ${row("Дата заказа", order.order_date)}
+              ${row("Тип доставки", order.delivery_type)}
+              ${row("Адрес", [address.city, address.street, address.house].filter(Boolean).join(", "))}
+              ${row("Скидка", order.discount)}
+              ${row("Стоимость", order.total_price.toLocaleString("ru-RU") + " у.е.")}
+            </div>
+            <div class="products">
+              <h3>Товары в заказе</h3>
+              ${productsHTML}
+            </div>
+          </article>
+        `;
+      }
+
+      list.innerHTML = html;
+    }
+  </script>
+</body>
+</html>

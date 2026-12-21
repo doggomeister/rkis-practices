@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5efe6;
+            display: flex; justify-content: center; align-items: center;
+            min-height: 100vh; margin: 0;
+        }
+        .card {
+            background: #fffaf3; padding: 40px; border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(139, 109, 78, 0.12);
+            text-align: center; width: 420px;
+            border: 1px solid #ecdfcc;
+        }
+        h1 { color: #6b8e4e; margin-bottom: 15px; font-size: 24px; }
+        p { color: #8a7a6d; line-height: 1.6; margin-bottom: 25px; }
+        strong { color: #4a3f35; }
+        .btn {
+            display: inline-block; padding: 12px 24px;
+            background-color: #a68a64; color: white; text-decoration: none;
+            border-radius: 8px; font-size: 15px; font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn:hover { background-color: #8a7052; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Личный кабинет</h1>
+        <p>Добро пожаловать, <strong><%= user.username %></strong>!</p>
+        <a href="/" class="btn">На главную</a>
+    </div>
+</body>
+</html>

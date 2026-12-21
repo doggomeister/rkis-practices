@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Профиль пользователя</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<main class="page">
+		<div id="profile"></div>
+	</main>
+
+	<script src="personnel.js"></script>
+	<script>
+		const box = document.getElementById("profile");
+
+		// Извлекаем данные, переданные со страницы входа через window.name
+		let credentials = null;
+
+		try {
+			credentials = window.name ? JSON.parse(window.name) : null;
+		} catch (error) {
+			console.error("Не удалось прочитать данные из window.name:", error);
+		}
+
+		// При открытии по file:// браузер очищает window.name, поэтому берём данные из hash ссылки
+		if ((!credentials || !credentials.login) && location.hash.length > 1) {
+			const params = new URLSearchParams(location.hash.slice(1));
+			credentials = {
+				login: params.get("login") ?? "",
+				password: params.get("password") ?? ""
+			};
+		}
+
+		let currentUser = null;
+
+		if (credentials) {
+			// Ищем пользователя с подходящей парой логин — пароль
+			for (let i = 0; i < personnel.length; i++) {
+				const auth = personnel[i].authorization;
+				if (auth.login === credentials.login && auth.password === credentials.password) {
+					currentUser = personnel[i];
+					break;
+				}
+			}
+		}
+
+		if (currentUser) {
+			const info = currentUser.info;
+
+			box.innerHTML = `
+				<article class="profile-card">
+					<img src="${info.img}" alt="${info.surname} ${info.name}" class="avatar">
+					<div class="profile-body">
+						<p class="caption">Профиль пользователя</p>
+						<h1>${info.surname} ${info.name} ${info.patronymic}</h1>
+						<p class="post">${info.post}</p>
+						<dl class="details">
+							<div><dt>ID сотрудника</dt><dd>${info.id_personnel}</dd></div>
+							<div><dt>Категория</dt><dd>${info.category}</dd></div>
+							<div><dt>Уровень образования</dt><dd>${info.level_edu}</dd></div>
+							<div><dt>Общий стаж</dt><dd>${info.experience_total} лет</dd></div>
+							<div><dt>Стаж в колледже</dt><dd>${info.experience_college} лет</dd></div>
+							<div><dt>E-mail</dt><dd>${info.email}</dd></div>
+						</dl>
+						<a class="back-link" href="index.html">&larr; Вернуться ко входу</a>
+					</div>
+				</article>
+			`;
+		} else {
+			console.error("Ошибка авторизации: пользователь с указанными логином и паролем не найден.");
+			box.innerHTML = `
+				<div class="error-card">
+					<h1>Пользователь не найден</h1>
+					<p>Введён неверный логин или пароль. Проверьте данные и попробуйте снова.</p>
+					<a class="button" href="index.html">Вернуться ко входу</a>
+				</div>
+			`;
+		}
+	</script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель администратора</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5efe6;
+            color: #4a3f35;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fffaf3;
+            border: 1px solid #ecdfcc;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(139, 109, 78, 0.12);
+        }
+        h1 {
+            color: #5a7d9a;
+            margin-top: 0;
+            border-bottom: 2px solid #ecdfcc;
+            padding-bottom: 15px;
+        }
+        h2 {
+            color: #4a3f35;
+            font-size: 20px;
+            margin-top: 25px;
+        }
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .top-bar p { margin: 0; color: #8a7a6d; }
+        .top-bar strong { color: #4a3f35; }
+        .btn {
+            display: inline-block;
+            padding: 10px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #fff;
+            border: none;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-home { background-color: #a68a64; }
+        .btn-home:hover { background-color: #8a7052; }
+        .btn-delete {
+            background-color: #c97b63;
+            padding: 6px 12px;
+            font-size: 13px;
+        }
+        .btn-delete:hover { background-color: #a8624c; }
+        .btn-delete:disabled {
+            background-color: #d9c8b0;
+            cursor: not-allowed;
+            color: #8a7a6d;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ecdfcc;
+        }
+        th {
+            background: #f5efe6;
+            color: #4a3f35;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        tr:hover td { background: #fdf8f0; }
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .badge-admin {
+            background: #d6e4f0;
+            color: #2d5273;
+        }
+        .badge-user {
+            background: #e8e0d0;
+            color: #6b5b4a;
+        }
+        .you {
+            font-size: 12px;
+            color: #8a7a6d;
+            margin-left: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Панель администратора</h1>
+
+        <div class="top-bar">
+            <p>
+                Вы вошли как <strong><%= user.username %></strong>
+                (роль: <strong><%= user.role %></strong>)
+            </p>
+            <a href="/" class="btn btn-home">На главную</a>
+        </div>
+
+        <h2>Пользователи (<%= users.length %>)</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Имя пользователя</th>
+                    <th>Роль</th>
+                    <th>Действие</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% users.forEach(function(u) { %>
+                    <tr>
+                        <td><%= u.id %></td>
+                        <td>
+                            <%= u.username %>
+                            <% if (u.id === user.id) { %>
+                                <span class="you">(вы)</span>
+                            <% } %>
+                        </td>
+                        <td>
+                            <% if (u.role === 'admin') { %>
+                                <span class="badge badge-admin">admin</span>
+                            <% } else { %>
+                                <span class="badge badge-user">user</span>
+                            <% } %>
+                        </td>
+                        <td>
+                            <% if (u.id === user.id) { %>
+                                <button class="btn btn-delete" disabled>Удалить</button>
+                            <% } else { %>
+                                <form action="/admin/delete/<%= u.id %>" method="POST" style="display:inline;">
+                                    <button type="submit" class="btn btn-delete">Удалить</button>
+                                </form>
+                            <% } %>
+                        </td>
+                    </tr>
+                <% }); %>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

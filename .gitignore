@@ -1,0 +1,6 @@
+node_modules/
+users.json
+*.zip
+desktop.ini
+Thumbs.db
+.DS_Store

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обратная связь</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5efe6;
+            color: #4a3f35;
+            margin: 0;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        .card {
+            max-width: 480px;
+            margin: 0 auto;
+            background: #fffaf3;
+            border: 1px solid #ecdfcc;
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 4px 20px rgba(139, 109, 78, 0.12);
+        }
+        h1 { margin-top: 0; }
+        form { text-align: left; margin: 24px 0; }
+        label { display: block; margin-bottom: 14px; color: #8a7a6d; font-size: 14px; }
+        input {
+            width: 100%;
+            box-sizing: border-box;
+            margin-top: 6px;
+            padding: 10px 12px;
+            border: 1px solid #d9c8b0;
+            border-radius: 8px;
+            font: inherit;
+            color: #4a3f35;
+        }
+        button {
+            width: 100%;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 8px;
+            background: #6b8e4e;
+            color: #fff;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        button:hover { background: #557537; }
+        a { color: #5a7d9a; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Обратная связь</h1>
+        <p>Оставьте сообщение, и мы свяжемся с вами.</p>
+        <form action="/api/echo" method="POST">
+            <label>Имя
+                <input type="text" name="name" value="Иван" required>
+            </label>
+            <label>Сообщение
+                <input type="text" name="message" value="Здравствуйте" required>
+            </label>
+            <button type="submit">Отправить</button>
+        </form>
+        <p><a href="/">На главную</a></p>
+    </div>
+</body>
+</html>

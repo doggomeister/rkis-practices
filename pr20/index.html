@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Семь чудес света</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<div class="page">
+		<header class="hero">
+			<h1>Семь чудес света</h1>
+			<p>Во все века люди гордились и бережно охраняли достижения своих цивилизаций. Память об этих достижениях дошла и до наших дней, став достоянием всемирной истории. Семь чудес света — это классический список выдающихся творений рук человеческих.</p>
+			<p>Интересен факт, что он был хорошо известен ещё до нашей эры. В древних школах детей обучали разным наукам, и знание 7 чудес света было обязательным.</p>
+			<p>В данной статье мы предоставим вам не только список 7 чудес света, но и сделаем краткое описание каждого из них.</p>
+		</header>
+
+		<section class="list-section">
+			<h2>Список 7 чудес света</h2>
+			<ol id="wonders-list"></ol>
+		</section>
+
+		<section id="wonder-content"></section>
+	</div>
+
+	<script src="seven-wonders.js"></script>
+	<script>
+		// Список ссылок на все чудеса света (свойства title и href)
+		const list = document.getElementById("wonders-list");
+		let listHTML = "";
+
+		for (const wonder of sevenWonders) {
+			listHTML += `<li><a href="${wonder.href}" target="_blank" rel="noopener noreferrer">${wonder.title}</a></li>`;
+		}
+		list.innerHTML = listHTML;
+
+		// Случайное чудо света
+		const randomWonder = sevenWonders[Math.floor(Math.random() * sevenWonders.length)];
+		const content = document.getElementById("wonder-content");
+		let imageIndex = 0;
+
+		function showWonder() {
+			const image = randomWonder.images[imageIndex];
+
+			content.innerHTML = `
+				<div class="wonder-card">
+					<h2>${randomWonder.name}</h2>
+					<div class="wonder-description">${randomWonder.description}</div>
+					<div class="gallery">
+						<button type="button" class="arrow" data-step="-1" aria-label="Предыдущее изображение">&#8249;</button>
+						<img src="${image.src}" alt="${image.title}" title="${image.title}">
+						<button type="button" class="arrow" data-step="1" aria-label="Следующее изображение">&#8250;</button>
+					</div>
+					<p class="counter">Изображение ${imageIndex + 1} из ${randomWonder.images.length}</p>
+				</div>
+			`;
+		}
+
+		content.addEventListener("click", function (event) {
+			const button = event.target.closest(".arrow");
+			if (!button) return;
+
+			const step = Number(button.dataset.step);
+			imageIndex = (imageIndex + step + randomWonder.images.length) % randomWonder.images.length;
+			showWonder();
+		});
+
+		showWonder();
+	</script>
+</body>
+</html>

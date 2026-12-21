@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Поиск преподавателя</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<main class="page">
+		<section class="search-card">
+			<h1>Поиск преподавателя</h1>
+
+			<div id="result"></div>
+		</section>
+	</main>
+
+	<script src="personnel.js"></script>
+	<script>
+		const resultBox = document.getElementById("result");
+
+		const login = prompt("Введите логин преподавателя:", "user1");
+		const password = prompt("Введите пароль преподавателя:", "123");
+
+		let teacher = null;
+
+		// Ищем преподавателя с введёнными логином и паролем
+		for (let i = 0; i < personnel.length; i++) {
+			const auth = personnel[i].authorization;
+			if (auth.login === login && auth.password === password) {
+				teacher = personnel[i];
+				break;
+			}
+		}
+
+		if (teacher) {
+			// Сохраняем объект с информацией о преподавателе в localStorage
+			localStorage.setItem("teacher", JSON.stringify(teacher));
+
+			// Дублируем данные в ссылке (hash): при открытии по file:// localStorage у каждого
+			// файла свой, поэтому профиль сможет взять данные из ссылки
+			const query = new URLSearchParams({ login: login ?? "", password: password ?? "" }).toString();
+			const profileHref = "profile.html#" + query;
+
+			resultBox.innerHTML = `
+				<div class="success-box">
+					<p>Преподаватель найден:</p>
+					<strong>${teacher.user_info.surname} ${teacher.user_info.name} ${teacher.user_info.patronymic}</strong>
+					<a class="button" href="${profileHref}">Перейти в профиль</a>
+				</div>
+			`;
+		} else {
+			resultBox.innerHTML = `
+				<div class="error-box">
+					<h2>Преподаватель не найден</h2>
+					<p>Проверьте логин и пароль и попробуйте снова.</p>
+					<a class="button secondary" href="index.html">Попробовать снова</a>
+				</div>
+			`;
+		}
+	</script>
+</body>
+</html>
